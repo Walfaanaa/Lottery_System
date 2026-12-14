@@ -1,26 +1,22 @@
 import random
 import streamlit as st
 
-# Get registered members
-members = members_df.copy()
-
-# Each member gets two lottery chances
+# Use your existing registered members DataFrame
 total_members = len(members)
-chances_per_member = 2
-total_numbers = total_members * chances_per_member
 
-# Generate 82 unique lottery numbers
-numbers = list(range(1, total_numbers + 1))
-random.shuffle(numbers)
+if total_members == 0:
+    st.error("No registered members found.")
+    st.stop()
 
-# Assign two lottery numbers to each member
+# Generate two unique lottery chances per member
+total_numbers = total_members * 2
+numbers = random.sample(range(1, total_numbers + 1), total_numbers)
+
 members["Lottery_Number_1"] = numbers[:total_members]
 members["Lottery_Number_2"] = numbers[total_members:]
 
-# Display lottery results
 st.success(
-    f"Successfully generated {total_numbers} lottery numbers "
-    f"for {total_members} members."
+    f"Generated {total_numbers} lottery chances for {total_members} members."
 )
 
 st.dataframe(members, use_container_width=True)
